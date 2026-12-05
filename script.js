@@ -108,8 +108,11 @@ function formatSeconds(totalSeconds) {
 // 入力欄の並び順。入れ終わったら次の欄へ進む
 const FIELD_ORDER = {
     time: ['h', 'm', 's'],
-    pace: ['pm', 'ps']
+    pace: ['pm', 'ps'],
+    speed: ['kmh']
 };
+
+const FIELD_KEYS = ['h', 'm', 's', 'pm', 'ps', 'kmh'];
 
 // 初期値は 10K 50:00
 const state = {
@@ -117,7 +120,8 @@ const state = {
     distance: '10',
     customKm: '',
     h: '0', m: '50', s: '00',
-    pm: '5', ps: '00'
+    pm: '5', ps: '00',
+    kmh: '12.0'
 };
 
 const $ = (id) => document.getElementById(id);
@@ -147,11 +151,15 @@ function currentRecord() {
         const s = readNumber(state.s);
         if ([h, m, s].some(Number.isNaN)) return null;
         minutes = h * 60 + m + s / 60;
-    } else {
+    } else if (state.mode === 'pace') {
         const pm = readNumber(state.pm);
         const ps = readNumber(state.ps);
         if ([pm, ps].some(Number.isNaN)) return null;
         minutes = (pm + ps / 60) * km;
+    } else {
+        const kmh = readNumber(state.kmh);
+        if (!(kmh > 0)) return null;
+        minutes = km / kmh * 60;
     }
     if (!(minutes > 0)) return null;
     return { meters: km * 1000, minutes };
@@ -173,6 +181,14 @@ function setPaceFields(secondsPerKmValue) {
     const rounded = Math.round(secondsPerKmValue);
     state.pm = String(Math.max(Math.floor(rounded / 60), 1));
     state.ps = pad2(rounded % 60);
+    state.kmh = formatSpeed(secondsPerKmValue);
+}
+
+/**
+ * 1kmあたりの秒から時速（km/h、小数1桁）にする
+ */
+function formatSpeed(secondsPerKmValue) {
+    return (3600 / secondsPerKmValue).toFixed(1);
 }
 
 /**
@@ -180,6 +196,7 @@ function setPaceFields(secondsPerKmValue) {
  */
 function isFieldComplete(key, value) {
     if (value.length === 0) return false;
+    if (key === 'kmh') return /\.\d$/.test(value);
     if (key === 'h') return true;
     if (value.length >= 2) return true;
     const first = Number(value[0]);
@@ -230,9 +247,12 @@ function renderEquivalent(record) {
     }
     const km = record.meters / 1000;
     const pace = record.minutes * 60 / km;
-    el.textContent = state.mode === 'time'
-        ? `ペース ${formatSeconds(pace)}/km`
-        : `タイム ${formatSeconds(record.minutes * 60)}`;
+    const parts = {
+        time: formatSeconds(record.minutes * 60),
+        pace: `${formatSeconds(pace)}/km`,
+        speed: `${formatSpeed(pace)}km/h`
+    };
+    el.textContent = Object.keys(parts).filter(k => k !== state.mode).map(k => parts[k]).join('・');
 }
 
 // VDOT の目盛り（30〜80）
@@ -264,11 +284,11 @@ function renderResults(record) {
             ...race,
             time: formatSeconds(seconds),
             pace: formatSeconds(seconds / (race.meters / 1000)),
+            speed: formatSpeed(seconds / (race.meters / 1000)),
             isInput: Math.abs(race.meters - record.meters) < 1
         };
     });
 
-    const inputRace = races.find(r => r.isInput);
     const paces = trainingPaces(vdot);
     const per400 = (secPerKm) => formatSeconds(secPerKm * 0.4);
     const outOfRange = record.minutes < 3.5 || record.minutes > 300;
@@ -284,10 +304,9 @@ function renderResults(record) {
           <circle cx="336" cy="372" r="35" fill="currentColor" />
         </svg>
         <div class="vdot-main">
-          <p class="eyebrow">VDOT</p>
-          <div class="vdot-value">${vdot.toFixed(1).replace('.', '<span class="pt">.</span>')}</div>
+          <span class="eyebrow">VDOT</span>
+          <span class="vdot-value">${vdot.toFixed(1).replace('.', '<span class="pt">.</span>')}</span>
         </div>
-        <p class="vdot-note">${inputRace ? inputRace.label : `${record.meters / 1000}km`} を ${formatSeconds(record.minutes * 60)} で走る走力</p>
         <div class="vdot-scale" aria-hidden="true">
           <div class="vdot-track" style="--pos: ${scalePosition(vdot)}%"></div>
           <div class="vdot-ticks">${SCALE_TICKS.map(n => `<span style="--at: ${scalePosition(n)}%">${n}</span>`).join('')}</div>
@@ -306,6 +325,7 @@ function renderResults(record) {
               <span class="race-name">${r.label}${r.isInput ? '<small>入力</small>' : ''}</span>
               <span class="race-time">${r.time}</span>
               <span class="race-pace">${r.pace}<small>/km</small></span>
+              <span class="race-speed">${r.speed}<small>km/h</small></span>
             </li>`).join('')}
         </ul>
       </section>
@@ -363,6 +383,7 @@ function applyStateToForm() {
     });
     $('time-fields').hidden = state.mode !== 'time';
     $('pace-fields').hidden = state.mode !== 'pace';
+    $('speed-fields').hidden = state.mode !== 'speed';
 
     document.querySelectorAll('[data-distance]').forEach(btn => {
         const active = btn.dataset.distance === state.distance;
@@ -371,7 +392,7 @@ function applyStateToForm() {
     });
     $('custom-distance').hidden = state.distance !== 'custom';
 
-    ['h', 'm', 's', 'pm', 'ps'].forEach(key => { $(`in-${key}`).value = state[key]; });
+    FIELD_KEYS.forEach(key => { $(`in-${key}`).value = state[key]; });
     $('in-km').value = state.customKm;
 }
 
@@ -383,6 +404,16 @@ function loadState() {
     ['h', 'm', 's', 'pm', 'ps'].forEach(key => {
         state[key] = String(state[key] ?? '').replace(/\D/g, '').slice(0, key === 'h' ? 1 : 2);
     });
+    state.kmh = cleanSpeed(String(state.kmh ?? ''));
+    if (!FIELD_ORDER[state.mode]) state.mode = 'time';
+}
+
+/**
+ * 時速の欄は数字と小数点1つだけ残す（カンマ入力の端末も小数点として扱う）
+ */
+function cleanSpeed(value) {
+    const [int, ...rest] = value.replace(',', '.').replace(/[^\d.]/g, '').split('.');
+    return (rest.length ? `${int}.${rest.join('')}` : int).slice(0, 4);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -406,14 +437,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    ['h', 'm', 's', 'pm', 'ps'].forEach(key => {
+    FIELD_KEYS.forEach(key => {
         const input = $(`in-${key}`);
         // タップしたら中身を選択し、打てばそのまま置き換わるようにする
         input.addEventListener('focus', () => {
             setTimeout(() => input.setSelectionRange(0, input.value.length), 0);
         });
         input.addEventListener('input', (e) => {
-            const digits = input.value.replace(/\D/g, '').slice(0, input.maxLength);
+            const digits = key === 'kmh'
+                ? cleanSpeed(input.value)
+                : input.value.replace(/\D/g, '').slice(0, input.maxLength);
             input.value = digits;
             state[key] = digits;
             update();

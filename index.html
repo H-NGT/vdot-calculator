@@ -53,57 +53,58 @@
         </header>
 
         <form id="prediction-form" class="card form" autocomplete="off">
-            <div class="field">
-                <span class="label" id="distance-label">距離</span>
-                <div class="chips" role="group" aria-labelledby="distance-label">
-                    <button type="button" class="chip" data-distance="5">5K</button>
-                    <button type="button" class="chip" data-distance="10">10K</button>
-                    <button type="button" class="chip" data-distance="21.0975">ハーフ</button>
-                    <button type="button" class="chip" data-distance="42.195">フル</button>
-                    <button type="button" class="chip" data-distance="custom">その他</button>
+            <div class="chips" role="group" aria-label="距離">
+                <button type="button" class="chip" data-distance="5">5K</button>
+                <button type="button" class="chip" data-distance="10">10K</button>
+                <button type="button" class="chip" data-distance="21.0975">ハーフ</button>
+                <button type="button" class="chip" data-distance="42.195">フル</button>
+                <button type="button" class="chip" data-distance="custom">その他</button>
+            </div>
+            <label class="input-box" id="custom-distance" hidden>
+                <input type="text" id="in-km" class="input" inputmode="decimal" placeholder="例 15" aria-label="距離（km）">
+                <span class="suffix">km</span>
+            </label>
+
+            <div class="field-head">
+                <div class="segmented" role="group" aria-label="記録の入れ方">
+                    <button type="button" class="seg" data-mode="time">タイム</button>
+                    <button type="button" class="seg" data-mode="pace">ペース</button>
+                    <button type="button" class="seg" data-mode="speed">時速</button>
                 </div>
-                <label class="input-box" id="custom-distance" hidden>
-                    <input type="text" id="in-km" class="input" inputmode="decimal" placeholder="例 15" aria-label="距離（km）">
-                    <span class="suffix">km</span>
+                <p class="equivalent" id="equivalent" aria-live="polite"></p>
+            </div>
+
+            <div class="input-row" id="time-fields">
+                <label class="input-box">
+                    <input type="text" id="in-h" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="1" enterkeyhint="next" aria-label="時間">
+                    <span class="suffix">時間</span>
+                </label>
+                <label class="input-box">
+                    <input type="text" id="in-m" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="分">
+                    <span class="suffix">分</span>
+                </label>
+                <label class="input-box">
+                    <input type="text" id="in-s" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" aria-label="秒">
+                    <span class="suffix">秒</span>
                 </label>
             </div>
 
-            <div class="field">
-                <div class="field-head">
-                    <span class="label" id="record-label">記録</span>
-                    <div class="segmented" role="group" aria-labelledby="record-label">
-                        <button type="button" class="seg" data-mode="time">タイム</button>
-                        <button type="button" class="seg" data-mode="pace">ペース</button>
-                    </div>
-                </div>
+            <div class="input-row" id="pace-fields" hidden>
+                <label class="input-box">
+                    <input type="text" id="in-pm" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="1kmあたりの分">
+                    <span class="suffix">分</span>
+                </label>
+                <label class="input-box">
+                    <input type="text" id="in-ps" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" aria-label="1kmあたりの秒">
+                    <span class="suffix">秒/km</span>
+                </label>
+            </div>
 
-                <div class="input-row" id="time-fields">
-                    <label class="input-box">
-                        <input type="text" id="in-h" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="1" enterkeyhint="next" aria-label="時間">
-                        <span class="suffix">時間</span>
-                    </label>
-                    <label class="input-box">
-                        <input type="text" id="in-m" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="分">
-                        <span class="suffix">分</span>
-                    </label>
-                    <label class="input-box">
-                        <input type="text" id="in-s" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" aria-label="秒">
-                        <span class="suffix">秒</span>
-                    </label>
-                </div>
-
-                <div class="input-row" id="pace-fields" hidden>
-                    <label class="input-box">
-                        <input type="text" id="in-pm" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="1kmあたりの分">
-                        <span class="suffix">分</span>
-                    </label>
-                    <label class="input-box">
-                        <input type="text" id="in-ps" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" aria-label="1kmあたりの秒">
-                        <span class="suffix">秒/km</span>
-                    </label>
-                </div>
-
-                <p class="equivalent" id="equivalent" aria-live="polite"></p>
+            <div class="input-row" id="speed-fields" hidden>
+                <label class="input-box">
+                    <input type="text" id="in-kmh" class="input" inputmode="decimal" maxlength="4" enterkeyhint="done" aria-label="時速（km/h）">
+                    <span class="suffix">km/h</span>
+                </label>
             </div>
         </form>
 
@@ -119,8 +120,8 @@
                 <summary>使い方</summary>
                 <ol>
                     <li>距離を選びます。5K〜フル以外は「その他」で km を入れます。</li>
-                    <li>記録をタイムかペースで入れます。数字を打つと次の欄へ自動で進みます。</li>
-                    <li>VDOT、各距離の予測タイム、練習ペースがすぐに出ます。入力は次に開いたときも残ります。</li>
+                    <li>記録をタイム・ペース・時速のどれかで入れます。数字を打つと次の欄へ自動で進みます。</li>
+                    <li>VDOT と、各距離の予測タイム・1kmあたりのペース・時速、練習ペースがすぐに出ます。入力は次に開いたときも残ります。</li>
                 </ol>
                 <p>使う記録は、最近のレースや全力で走ったタイムトライアルがおすすめです。練習中のタイムだと低めに出ます。</p>
             </details>
