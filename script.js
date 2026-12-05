@@ -105,21 +105,19 @@ function formatSeconds(totalSeconds) {
 
 // ---------- UI ----------
 
-// ホイール（select）の範囲。初期値は 10K 50:00
-const WHEELS = {
-    h: { min: 0, max: 9, initial: 0 },
-    m: { min: 0, max: 59, initial: 50, pad: true },
-    s: { min: 0, max: 59, initial: 0, pad: true },
-    pm: { min: 2, max: 12, initial: 5 },
-    ps: { min: 0, max: 59, initial: 0, pad: true }
+// 入力欄の並び順。入れ終わったら次の欄へ進む
+const FIELD_ORDER = {
+    time: ['h', 'm', 's'],
+    pace: ['pm', 'ps']
 };
 
+// 初期値は 10K 50:00
 const state = {
     mode: 'time',
     distance: '10',
     customKm: '',
-    h: '0', m: '50', s: '0',
-    pm: '5', ps: '0'
+    h: '0', m: '50', s: '00',
+    pm: '5', ps: '00'
 };
 
 const $ = (id) => document.getElementById(id);
@@ -159,26 +157,48 @@ function currentRecord() {
     return { meters: km * 1000, minutes };
 }
 
+const pad2 = (n) => String(n).padStart(2, '0');
+
 /**
- * 秒をホイールの値（時・分・秒）に分けて state に入れる
+ * 秒を時・分・秒に分けて state に入れる
  */
 function setTimeFields(totalSeconds) {
     const rounded = Math.round(totalSeconds);
-    state.h = String(Math.min(Math.floor(rounded / 3600), WHEELS.h.max));
-    state.m = String(Math.floor((rounded % 3600) / 60));
-    state.s = String(rounded % 60);
+    state.h = String(Math.min(Math.floor(rounded / 3600), 9));
+    state.m = pad2(Math.floor((rounded % 3600) / 60));
+    state.s = pad2(rounded % 60);
 }
 
 function setPaceFields(secondsPerKmValue) {
     const rounded = Math.round(secondsPerKmValue);
-    const minutes = Math.floor(rounded / 60);
-    state.pm = String(Math.min(Math.max(minutes, WHEELS.pm.min), WHEELS.pm.max));
-    state.ps = String(rounded % 60);
+    state.pm = String(Math.max(Math.floor(rounded / 60), 1));
+    state.ps = pad2(rounded % 60);
+}
+
+/**
+ * その欄が入れ終わったか。分・秒は 6 以上の1桁目なら2桁目は来ないので終わりとみなす
+ */
+function isFieldComplete(key, value) {
+    if (value.length === 0) return false;
+    if (key === 'h') return true;
+    if (value.length >= 2) return true;
+    const first = Number(value[0]);
+    return key === 'pm' ? first >= 2 : first >= 6;
+}
+
+/**
+ * 次の欄へフォーカスを移す。最後の欄ならキーボードを閉じる
+ */
+function focusNextField(key) {
+    const order = FIELD_ORDER[state.mode];
+    const next = order[order.indexOf(key) + 1];
+    if (next) $(`in-${next}`).focus();
+    else $(`in-${key}`).blur();
 }
 
 /**
  * 距離を変えたときは同じ VDOT のまま新しい距離の予測タイム（ペース）に置き換える。
- * ホイールを大きく回し直さずに済むようにするため
+ * 記録を打ち直さずに済むようにするため
  */
 function changeDistance(distance) {
     const before = currentRecord();
@@ -200,15 +220,6 @@ function changeMode(mode) {
     const km = record.meters / 1000;
     setTimeFields(record.minutes * 60);
     setPaceFields(record.minutes * 60 / km);
-}
-
-function fillWheels() {
-    Object.entries(WHEELS).forEach(([key, wheel]) => {
-        const select = $(`in-${key}`);
-        for (let n = wheel.min; n <= wheel.max; n++) {
-            select.add(new Option(wheel.pad ? String(n).padStart(2, '0') : String(n), String(n)));
-        }
-    });
 }
 
 function renderEquivalent(record) {
@@ -343,16 +354,12 @@ function loadState() {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (saved && typeof saved === 'object') Object.assign(state, saved);
     } catch (e) { /* 読めなければ初期値のまま */ }
-    Object.entries(WHEELS).forEach(([key, wheel]) => {
-        const n = Number(state[key]);
-        if (state[key] === '' || !Number.isInteger(n) || n < wheel.min || n > wheel.max) {
-            state[key] = String(wheel.initial);
-        }
+    ['h', 'm', 's', 'pm', 'ps'].forEach(key => {
+        state[key] = String(state[key] ?? '').replace(/\D/g, '').slice(0, key === 'h' ? 1 : 2);
     });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    fillWheels();
     loadState();
     applyStateToForm();
 
@@ -374,9 +381,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     ['h', 'm', 's', 'pm', 'ps'].forEach(key => {
-        $(`in-${key}`).addEventListener('change', (e) => {
-            state[key] = e.target.value;
+        const input = $(`in-${key}`);
+        // タップしたら中身を選択し、打てばそのまま置き換わるようにする
+        input.addEventListener('focus', () => {
+            setTimeout(() => input.setSelectionRange(0, input.value.length), 0);
+        });
+        input.addEventListener('input', (e) => {
+            const digits = input.value.replace(/\D/g, '').slice(0, input.maxLength);
+            input.value = digits;
+            state[key] = digits;
             update();
+            if (e.inputType && e.inputType.startsWith('delete')) return;
+            if (isFieldComplete(key, digits)) focusNextField(key);
+        });
+        input.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            focusNextField(key);
         });
     });
     $('in-km').addEventListener('input', (e) => {
