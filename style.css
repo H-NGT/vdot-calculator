@@ -121,7 +121,7 @@ input {
 
 .eyebrow {
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-faint);
@@ -129,7 +129,7 @@ input {
 
 .title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.3;
 }
@@ -164,7 +164,7 @@ input {
 
 .label {
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
@@ -183,7 +183,7 @@ input {
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -194,6 +194,7 @@ input {
 }
 
 .chip.active {
+  font-weight: 500;
   background: var(--accent);
   color: var(--accent-ink);
 }
@@ -214,11 +215,12 @@ input {
   border-radius: 999px;
   color: var(--text-muted);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 400;
   transition: background 0.2s, color 0.2s;
 }
 
 .seg.active {
+  font-weight: 500;
   background: var(--surface);
   color: var(--accent);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
@@ -254,7 +256,7 @@ input {
   border: none;
   outline: none;
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 300;
   letter-spacing: -0.01em;
   color: var(--text);
   text-align: right;
@@ -308,9 +310,9 @@ input {
 }
 
 .vdot-value {
-  font-size: 3.25rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 3.75rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
   line-height: 1;
   color: var(--accent);
 }
@@ -385,7 +387,7 @@ input {
 
 .panel-title {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .race-list,
@@ -409,20 +411,20 @@ input {
 
 .race-name {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-muted);
 }
 
 .race-name small {
   display: block;
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent);
 }
 
 .race-time {
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.02em;
   text-align: right;
 }
@@ -437,7 +439,7 @@ input {
 .race-pace small,
 .pace-value small {
   font-size: 0.75em;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-faint);
   margin-left: 1px;
 }
@@ -468,7 +470,7 @@ input {
   align-items: center;
   gap: 0.5rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .zone::before {
@@ -482,7 +484,7 @@ input {
 .zone small {
   white-space: nowrap;
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-muted);
   line-height: 1.2;
 }
@@ -490,7 +492,7 @@ input {
 .pace-value {
   grid-area: value;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.01em;
   text-align: right;
 }
@@ -531,7 +533,7 @@ input {
 
 .tips-title {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .tip {
@@ -547,7 +549,7 @@ input {
   min-height: 48px;
   padding: 0 1.125rem;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   list-style: none;
 }
@@ -602,7 +604,7 @@ input {
   display: block;
   color: var(--text);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .tip-zones b::before {
