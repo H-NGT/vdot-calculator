@@ -344,7 +344,7 @@ button {
 
 .pace-row {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: auto 1fr;
   grid-template-areas:
     "zone value"
     "zone desc";
@@ -372,6 +372,7 @@ button {
 }
 
 .zone small {
+  white-space: nowrap;
   font-size: 0.6875rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -556,7 +557,4 @@ button {
     grid-template-columns: 3.75rem 1fr auto;
   }
 
-  .pace-row {
-    grid-template-columns: 5.75rem 1fr;
-  }
 }
