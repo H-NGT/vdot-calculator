@@ -40,7 +40,11 @@
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
-  --num: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* 本文は IBM Plex Sans JP、見出しは明朝（しっぽり明朝 B1）、数字は IBM Plex Sans、英字ラベルは IBM Plex Mono */
+  --font-text: 'IBM Plex Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  --font-head: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --num: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --label: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -76,7 +80,7 @@ html {
 body {
   min-height: 100vh;
   background: var(--bg);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-text);
   color: var(--text);
   line-height: 1.5;
   font-feature-settings: 'tnum' 1;
@@ -116,15 +120,16 @@ button {
 }
 
 .eyebrow {
-  font-family: var(--num);
+  font-family: var(--label);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
 
 .title {
+  font-family: var(--font-head);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -384,6 +389,7 @@ button {
 }
 
 .panel-title {
+  font-family: var(--font-head);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -534,6 +540,7 @@ button {
 }
 
 .tips-title {
+  font-family: var(--font-head);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -545,6 +552,7 @@ button {
 }
 
 .tip summary {
+  font-family: var(--font-head);
   display: flex;
   align-items: center;
   justify-content: space-between;
