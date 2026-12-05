@@ -78,7 +78,7 @@ vdot-calculator/
 | HTML5 | マークアップ |
 | CSS3 (Custom Properties) | スタイリング |
 | Vanilla JavaScript (ES6+) | ロジック |
-| Google Fonts (Shippori Mincho B1 / IBM Plex Sans JP / IBM Plex Sans / IBM Plex Mono) | タイポグラフィ |
+| Google Fonts (IBM Plex Sans JP) | タイポグラフィ |
 
 ※フレームワーク不使用、完全クライアントサイドで動作
 
