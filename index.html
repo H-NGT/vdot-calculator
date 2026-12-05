@@ -3,179 +3,165 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ダニエルズ式（VDOT）でフルマラソンのタイムを予測するアプリケーション">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="レースの記録からダニエルズ式（VDOT）で5K〜フルマラソンの予測タイムとトレーニングペースを計算します">
     <title>マラソンタイム予測 | VDOT Calculator</title>
 
+    <!-- OGP -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="マラソンタイム予測 | VDOT Calculator">
+    <meta property="og:description" content="ダニエルズ式でレース予測とトレーニングペースを計算">
+    <meta property="og:url" content="https://vdot-calculator.vercel.app/">
+    <meta property="og:image" content="https://vdot-calculator.vercel.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#ff6b35">
+    <meta name="theme-color" content="#edf0ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="VDOT計算">
 
-    <!-- PWA Manifest & Icons -->
+    <!-- Icons -->
     <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/icons/icon-192.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <main class="container">
         <header class="header">
-            <div class="logo">🏃‍♂️</div>
-            <h1 class="title">マラソンタイム予測</h1>
-            <p class="subtitle">ダニエルズ式 (VDOT) で予測</p>
+            <svg class="logo" viewBox="100 60 330 350" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M128 168 L236 380 L356 162" />
+                    <path d="M402 80 L397 206 L296 150 Z" fill="currentColor" stroke-width="18" />
+                </g>
+                <circle class="dot" cx="336" cy="372" r="35" />
+            </svg>
+            <div>
+                <p class="eyebrow">VDOT Calculator</p>
+                <h1 class="title">マラソンタイム予測</h1>
+            </div>
         </header>
 
-        <form id="prediction-form" class="form">
-            <div class="input-group">
-                <label class="label">ペース（キロあたり）</label>
-                <div class="pace-inputs">
-                    <div class="input-wrapper">
-                        <select id="pace-minutes" class="input select">
-                            <option value="" disabled selected>分</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                        </select>
-                        <span class="input-suffix">分</span>
-                    </div>
-                    <div class="input-wrapper">
-                        <select id="pace-seconds" class="input select">
-                            <option value="" disabled selected>秒</option>
-                            <option value="0">0</option>
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                            <option value="6">6</option>
-                            <option value="7">7</option>
-                            <option value="8">8</option>
-                            <option value="9">9</option>
-                            <option value="10">10</option>
-                            <option value="11">11</option>
-                            <option value="12">12</option>
-                            <option value="13">13</option>
-                            <option value="14">14</option>
-                            <option value="15">15</option>
-                            <option value="16">16</option>
-                            <option value="17">17</option>
-                            <option value="18">18</option>
-                            <option value="19">19</option>
-                            <option value="20">20</option>
-                            <option value="21">21</option>
-                            <option value="22">22</option>
-                            <option value="23">23</option>
-                            <option value="24">24</option>
-                            <option value="25">25</option>
-                            <option value="26">26</option>
-                            <option value="27">27</option>
-                            <option value="28">28</option>
-                            <option value="29">29</option>
-                            <option value="30">30</option>
-                            <option value="31">31</option>
-                            <option value="32">32</option>
-                            <option value="33">33</option>
-                            <option value="34">34</option>
-                            <option value="35">35</option>
-                            <option value="36">36</option>
-                            <option value="37">37</option>
-                            <option value="38">38</option>
-                            <option value="39">39</option>
-                            <option value="40">40</option>
-                            <option value="41">41</option>
-                            <option value="42">42</option>
-                            <option value="43">43</option>
-                            <option value="44">44</option>
-                            <option value="45">45</option>
-                            <option value="46">46</option>
-                            <option value="47">47</option>
-                            <option value="48">48</option>
-                            <option value="49">49</option>
-                            <option value="50">50</option>
-                            <option value="51">51</option>
-                            <option value="52">52</option>
-                            <option value="53">53</option>
-                            <option value="54">54</option>
-                            <option value="55">55</option>
-                            <option value="56">56</option>
-                            <option value="57">57</option>
-                            <option value="58">58</option>
-                            <option value="59">59</option>
-                        </select>
-                        <span class="input-suffix">秒</span>
-                    </div>
+        <form id="prediction-form" class="card form" autocomplete="off">
+            <div class="chips" role="group" aria-label="距離">
+                <button type="button" class="chip" data-distance="5">5K</button>
+                <button type="button" class="chip" data-distance="10">10K</button>
+                <button type="button" class="chip" data-distance="21.0975">ハーフ</button>
+                <button type="button" class="chip" data-distance="42.195">フル</button>
+                <button type="button" class="chip" data-distance="custom">その他</button>
+            </div>
+            <label class="input-box" id="custom-distance" hidden>
+                <input type="text" id="in-km" class="input" inputmode="decimal" placeholder="例 15" aria-label="距離（km）">
+                <span class="suffix">km</span>
+            </label>
+
+            <div class="field-head">
+                <div class="segmented" role="group" aria-label="記録の入れ方">
+                    <button type="button" class="seg" data-mode="time">タイム</button>
+                    <button type="button" class="seg" data-mode="pace">ペース</button>
+                    <button type="button" class="seg" data-mode="speed">時速</button>
                 </div>
+                <p class="equivalent" id="equivalent" aria-live="polite"></p>
             </div>
 
-            <div class="input-group">
-                <label class="label">走行距離</label>
-                <div class="distance-inputs">
-                    <div class="distance-presets">
-                        <button type="button" class="preset-btn" data-distance="5">5K</button>
-                        <button type="button" class="preset-btn" data-distance="10">10K</button>
-                        <button type="button" class="preset-btn" data-distance="21.0975">ハーフ</button>
-                    </div>
-                    <div class="input-wrapper">
-                        <input type="number" id="distance" min="1" max="50" step="0.0001" placeholder="10"
-                            class="input">
-                        <span class="input-suffix">km</span>
-                    </div>
-                </div>
+            <div class="input-row" id="time-fields">
+                <label class="input-box">
+                    <input type="text" id="in-h" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="1" enterkeyhint="next" aria-label="時間">
+                    <span class="suffix">時間</span>
+                </label>
+                <label class="input-box">
+                    <input type="text" id="in-m" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="分">
+                    <span class="suffix">分</span>
+                </label>
+                <label class="input-box">
+                    <input type="text" id="in-s" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" aria-label="秒">
+                    <span class="suffix">秒</span>
+                </label>
             </div>
 
-            <button type="submit" id="calculate-btn" class="submit-btn">
-                <span>予測する</span>
-                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-            </button>
+            <div class="input-row" id="pace-fields" hidden>
+                <label class="input-box">
+                    <input type="text" id="in-pm" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="next" aria-label="1kmあたりの分">
+                    <span class="suffix">分</span>
+                </label>
+                <label class="input-box">
+                    <input type="text" id="in-ps" class="input" inputmode="numeric" pattern="[0-9]*" maxlength="2" enterkeyhint="done" aria-label="1kmあたりの秒">
+                    <span class="suffix">秒/km</span>
+                </label>
+            </div>
+
+            <div class="input-row" id="speed-fields" hidden>
+                <label class="input-box">
+                    <input type="text" id="in-kmh" class="input" inputmode="decimal" maxlength="4" enterkeyhint="done" aria-label="時速（km/h）">
+                    <span class="suffix">km/h</span>
+                </label>
+            </div>
         </form>
 
-        <section id="results" class="results">
-            <!-- 結果がここに表示される -->
+        <section id="results" class="results" aria-live="polite" hidden></section>
+
+        <section class="tips" aria-labelledby="tips-heading">
+            <div class="tips-head">
+                <p class="eyebrow">Guide</p>
+                <h2 id="tips-heading" class="tips-title">使い方と解説</h2>
+            </div>
+
+            <details class="tip" open>
+                <summary>使い方</summary>
+                <ol>
+                    <li>距離を選びます。5K〜フル以外は「その他」で km を入れます。</li>
+                    <li>記録をタイム・ペース・時速のどれかで入れます。数字を打つと次の欄へ自動で進みます。</li>
+                    <li>VDOT と、各距離の予測タイム・1kmあたりのペース・時速、練習ペースがすぐに出ます。入力は次に開いたときも残ります。</li>
+                </ol>
+                <p>使う記録は、最近のレースや全力で走ったタイムトライアルがおすすめです。練習中のタイムだと低めに出ます。</p>
+            </details>
+
+            <details class="tip">
+                <summary>VDOT とは</summary>
+                <p>ジャック・ダニエルズ氏とジミー・ギルバート氏の式で、レースの記録から走力を一つの数字に表したものです。数字が大きいほど速く、10K 50分で 40.0、フル 3時間で 53.5 です。</p>
+                <p>実験室で測る最大酸素摂取量（VO2max）そのものではなく、記録から逆算した値です。走り方の効率も含むので、同じ VO2max の人どうしでも差が出ます。</p>
+            </details>
+
+            <details class="tip">
+                <summary>予測タイムの見方</summary>
+                <p>同じ走力で別の距離を走ったときの目安です。その距離に向けた練習ができている前提なので、5K や 10K の記録だけから出したフルの予測は、走り込みが足りないと届かないことがあります。</p>
+                <p>暑さ、坂、風、体調でも実際のタイムは変わります。</p>
+            </details>
+
+            <details class="tip">
+                <summary>練習ペースの使い分け</summary>
+                <ul class="tip-zones">
+                    <li><b class="z-e">E イージー</b>会話できる楽さ。ジョグやロング走など、練習の大部分をこのペースで。</li>
+                    <li><b class="z-m">M マラソン</b>目標レースのペース感覚をつかむ走りに。</li>
+                    <li><b class="z-t">T 閾値</b>「きついけど続けられる」強さ。20分前後のテンポ走や、数分ずつ区切るクルーズインターバルに。</li>
+                    <li><b class="z-i">I インターバル</b>心肺を最大近くまで使う強さ。3〜5分の疾走を、同じくらいのジョグでつないで繰り返します。</li>
+                    <li><b class="z-r">R レペティション</b>スピードと動きの効率を上げる短い快走。200〜400m を、しっかり休んで繰り返します。</li>
+                </ul>
+                <p>ペースは速すぎないことが大事です。練習ペースを上げるのは、レースで記録が伸びてからにしましょう。</p>
+            </details>
         </section>
 
         <footer class="footer">
-            <p>Jack Daniels' Running Formula に基づく計算</p>
+            <p>Jack Daniels' Running Formula に基づく目安です。</p>
+            <p>体調・コース・気象条件で実際のタイムは変わります。</p>
         </footer>
     </main>
 
     <script src="script.js"></script>
     <script>
-        // プリセットボタンのイベント
-        document.querySelectorAll('.preset-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                document.getElementById('distance').value = btn.dataset.distance;
-            });
-        });
-
-        // Service Worker 登録
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then(registration => {
-                        console.log('Service Worker registered:', registration.scope);
-                    })
-                    .catch(error => {
-                        console.log('Service Worker registration failed:', error);
-                    });
+                navigator.serviceWorker.register('/sw.js');
             });
         }
     </script>
