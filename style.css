@@ -211,6 +211,18 @@ button {
   text-align: right;
 }
 
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  text-align-last: right;
+  cursor: pointer;
+}
+
+.select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
 .input::placeholder {
   color: var(--text-faint);
 }

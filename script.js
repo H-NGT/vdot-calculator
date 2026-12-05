@@ -105,12 +105,21 @@ function formatSeconds(totalSeconds) {
 
 // ---------- UI ----------
 
+// ホイール（select）の範囲。初期値は 10K 50:00
+const WHEELS = {
+    h: { min: 0, max: 9, initial: 0 },
+    m: { min: 0, max: 59, initial: 50, pad: true },
+    s: { min: 0, max: 59, initial: 0, pad: true },
+    pm: { min: 2, max: 12, initial: 5 },
+    ps: { min: 0, max: 59, initial: 0, pad: true }
+};
+
 const state = {
     mode: 'time',
     distance: '10',
     customKm: '',
-    h: '', m: '', s: '',
-    pm: '', ps: ''
+    h: '0', m: '50', s: '0',
+    pm: '5', ps: '0'
 };
 
 const $ = (id) => document.getElementById(id);
@@ -148,6 +157,58 @@ function currentRecord() {
     }
     if (!(minutes > 0)) return null;
     return { meters: km * 1000, minutes };
+}
+
+/**
+ * 秒をホイールの値（時・分・秒）に分けて state に入れる
+ */
+function setTimeFields(totalSeconds) {
+    const rounded = Math.round(totalSeconds);
+    state.h = String(Math.min(Math.floor(rounded / 3600), WHEELS.h.max));
+    state.m = String(Math.floor((rounded % 3600) / 60));
+    state.s = String(rounded % 60);
+}
+
+function setPaceFields(secondsPerKmValue) {
+    const rounded = Math.round(secondsPerKmValue);
+    const minutes = Math.floor(rounded / 60);
+    state.pm = String(Math.min(Math.max(minutes, WHEELS.pm.min), WHEELS.pm.max));
+    state.ps = String(rounded % 60);
+}
+
+/**
+ * 距離を変えたときは同じ VDOT のまま新しい距離の予測タイム（ペース）に置き換える。
+ * ホイールを大きく回し直さずに済むようにするため
+ */
+function changeDistance(distance) {
+    const before = currentRecord();
+    state.distance = distance;
+    const km = currentDistanceKm();
+    if (!before || !(km > 0)) return;
+    const seconds = predictRaceTime(calculateVDOT(before.meters, before.minutes), km * 1000) * 60;
+    setTimeFields(seconds);
+    setPaceFields(seconds / km);
+}
+
+/**
+ * タイムとペースを切り替えたときは、もう一方の欄を今の記録に合わせる
+ */
+function changeMode(mode) {
+    const record = currentRecord();
+    state.mode = mode;
+    if (!record) return;
+    const km = record.meters / 1000;
+    setTimeFields(record.minutes * 60);
+    setPaceFields(record.minutes * 60 / km);
+}
+
+function fillWheels() {
+    Object.entries(WHEELS).forEach(([key, wheel]) => {
+        const select = $(`in-${key}`);
+        for (let n = wheel.min; n <= wheel.max; n++) {
+            select.add(new Option(wheel.pad ? String(n).padStart(2, '0') : String(n), String(n)));
+        }
+    });
 }
 
 function renderEquivalent(record) {
@@ -282,15 +343,22 @@ function loadState() {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (saved && typeof saved === 'object') Object.assign(state, saved);
     } catch (e) { /* 読めなければ初期値のまま */ }
+    Object.entries(WHEELS).forEach(([key, wheel]) => {
+        const n = Number(state[key]);
+        if (state[key] === '' || !Number.isInteger(n) || n < wheel.min || n > wheel.max) {
+            state[key] = String(wheel.initial);
+        }
+    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    fillWheels();
     loadState();
     applyStateToForm();
 
     document.querySelectorAll('[data-mode]').forEach(btn => {
         btn.addEventListener('click', () => {
-            state.mode = btn.dataset.mode;
+            changeMode(btn.dataset.mode);
             applyStateToForm();
             update();
         });
@@ -298,7 +366,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-distance]').forEach(btn => {
         btn.addEventListener('click', () => {
-            state.distance = btn.dataset.distance;
+            changeDistance(btn.dataset.distance);
             applyStateToForm();
             if (state.distance === 'custom') $('in-km').focus();
             update();
@@ -306,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     ['h', 'm', 's', 'pm', 'ps'].forEach(key => {
-        $(`in-${key}`).addEventListener('input', (e) => {
+        $(`in-${key}`).addEventListener('change', (e) => {
             state[key] = e.target.value;
             update();
         });
