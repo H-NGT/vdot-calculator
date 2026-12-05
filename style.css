@@ -8,7 +8,7 @@
 }
 
 /*
- * 落ち着いた霧がかった緑灰の地に、深い青緑をひとさし。
+ * 霧がかった緑灰の地に深い青緑、差し色にロゴの「点」と同じ杏色。
  * 純白・純黒・高彩度を避けて、夜に見てもまぶしくないようにしている。
  * ダークはスマホの設定（prefers-color-scheme）に合わせて自動で切り替わる。
  */
@@ -30,6 +30,18 @@
   --warn-bg: #f3ecdd;
   --warn-line: #e2d3b0;
   --warn-ink: #7a5a1e;
+
+  --spark: #d98a5c;
+  --spark-ink: #a65a2e;
+  --glow-a: rgba(46, 107, 102, 0.16);
+  --glow-b: rgba(217, 138, 92, 0.13);
+  --hero-from: #2f716a;
+  --hero-to: #1b4542;
+  --hero-ink: #eef3ef;
+  --hero-muted: rgba(238, 243, 239, 0.72);
+  --hero-line: rgba(238, 243, 239, 0.16);
+  --hero-dot: #f0a477;
+  --hero-shadow: 0 14px 32px -16px rgba(27, 69, 66, 0.55);
 
   --zone-e: #5f9a82;
   --zone-m: #4f87a0;
@@ -62,6 +74,18 @@
     --warn-line: rgba(211, 180, 110, 0.3);
     --warn-ink: #d9c08a;
 
+    --spark: #e39b72;
+    --spark-ink: #e8a881;
+    --glow-a: rgba(132, 191, 180, 0.08);
+    --glow-b: rgba(227, 155, 114, 0.06);
+    --hero-from: #1e4844;
+    --hero-to: #142c2b;
+    --hero-ink: #e3ebe8;
+    --hero-muted: rgba(227, 235, 232, 0.66);
+    --hero-line: rgba(227, 235, 232, 0.12);
+    --hero-dot: #e89a6e;
+    --hero-shadow: none;
+
     --zone-e: #7db79e;
     --zone-m: #74a9c2;
     --zone-t: #d3b46e;
@@ -76,7 +100,11 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--bg);
+  background:
+    radial-gradient(120% 440px at 0% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(90% 380px at 100% 0%, var(--glow-b), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
   font-family: var(--font);
   text-wrap: pretty;
   line-break: strict;
@@ -113,10 +141,14 @@ input {
 }
 
 .logo {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   color: var(--accent);
+}
+
+.logo .dot {
+  fill: var(--spark);
 }
 
 .eyebrow {
@@ -297,12 +329,33 @@ input {
     "scale scale";
   align-items: end;
   column-gap: 1rem;
-  row-gap: 0.875rem;
-  padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  row-gap: 1.125rem;
+  position: relative;
+  overflow: hidden;
+  padding: 1.375rem 1.375rem 1.125rem;
+  background: linear-gradient(140deg, var(--hero-from), var(--hero-to));
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  box-shadow: var(--hero-shadow);
+  color: var(--hero-ink);
+}
+
+.vdot-card > * {
+  position: relative;
+}
+
+.vdot-card .eyebrow {
+  color: var(--hero-muted);
+}
+
+.vdot-mark {
+  position: absolute;
+  top: -22px;
+  right: -26px;
+  width: 168px;
+  height: 168px;
+  color: var(--hero-ink);
+  opacity: 0.07;
+  pointer-events: none;
 }
 
 .vdot-main {
@@ -310,17 +363,20 @@ input {
 }
 
 .vdot-value {
-  font-size: 3.75rem;
+  font-size: 4rem;
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--accent);
+}
+
+.vdot-value .pt {
+  color: var(--hero-dot);
 }
 
 .vdot-note {
   grid-area: note;
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: var(--hero-muted);
   text-align: right;
 }
 
@@ -330,9 +386,18 @@ input {
 
 .vdot-track {
   position: relative;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--track);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--hero-line);
+}
+
+.vdot-track::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pos);
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(238, 243, 239, 0.28), var(--hero-dot));
 }
 
 .vdot-track::after {
@@ -340,20 +405,20 @@ input {
   position: absolute;
   top: 50%;
   left: var(--pos);
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--surface);
+  background: var(--hero-dot);
+  box-shadow: 0 0 0 3px var(--hero-ink);
   transform: translate(-50%, -50%);
 }
 
 .vdot-ticks {
   position: relative;
   height: 1rem;
-  margin-top: 0.375rem;
+  margin-top: 0.5rem;
   font-size: 0.6875rem;
-  color: var(--text-faint);
+  color: var(--hero-muted);
 }
 
 .vdot-ticks span {
@@ -375,7 +440,7 @@ input {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  padding: 1.125rem 1.25rem 0.375rem;
+  padding: 1.125rem 1.25rem 0.5rem;
 }
 
 .panel-head {
@@ -385,9 +450,22 @@ input {
   margin-bottom: 0.25rem;
 }
 
-.panel-title {
+.panel-title,
+.tips-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
+}
+
+.panel-title::before,
+.tips-title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spark);
 }
 
 .race-list,
@@ -419,7 +497,7 @@ input {
   display: block;
   font-size: 0.6875rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--spark-ink);
 }
 
 .race-time {
@@ -448,6 +526,15 @@ input {
   color: var(--text);
 }
 
+.race-row.is-main {
+  margin: 0 -0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  background: var(--accent-soft);
+  border-top-color: transparent;
+  border-radius: var(--radius-sm);
+}
+
 .race-row.is-main .race-time {
   color: var(--accent);
 }
@@ -468,17 +555,19 @@ input {
   align-self: center;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1rem;
-  font-weight: 500;
+  gap: 0.625rem;
 }
 
-.zone::before {
-  content: '';
-  width: 3px;
-  height: 1.75rem;
-  border-radius: 2px;
+.zone b {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9px;
+  font-size: 0.9375rem;
+  font-weight: 500;
   background: var(--zone-color);
+  color: var(--surface);
 }
 
 .zone small {
@@ -521,6 +610,7 @@ input {
 
 /* Tips */
 .tips {
+  counter-reset: tip;
   margin-top: 1.75rem;
   display: flex;
   flex-direction: column;
@@ -529,11 +619,6 @@ input {
 
 .tips-head {
   margin: 0 0.25rem 0.25rem;
-}
-
-.tips-title {
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 
 .tip {
@@ -545,7 +630,6 @@ input {
 .tip summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   min-height: 48px;
   padding: 0 1.125rem;
   font-size: 0.9375rem;
@@ -558,8 +642,19 @@ input {
   display: none;
 }
 
+.tip summary::before {
+  counter-increment: tip;
+  content: counter(tip, decimal-leading-zero);
+  margin-right: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--spark-ink);
+}
+
 .tip summary::after {
   content: '';
+  margin-left: auto;
   width: 7px;
   height: 7px;
   border-right: 1.5px solid var(--text-faint);
@@ -610,11 +705,11 @@ input {
 .tip-zones b::before {
   content: '';
   display: inline-block;
-  width: 3px;
-  height: 0.875em;
+  width: 8px;
+  height: 8px;
   margin-right: 0.5rem;
-  border-radius: 2px;
-  vertical-align: -1px;
+  border-radius: 50%;
+  vertical-align: 1px;
   background: var(--zone-color);
 }
 

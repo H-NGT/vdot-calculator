@@ -276,9 +276,16 @@ function renderResults(record) {
     section.hidden = false;
     section.innerHTML = `
       <div class="vdot-card">
+        <svg class="vdot-mark" viewBox="100 60 330 350" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M128 168 L236 380 L356 162" />
+            <path d="M402 80 L397 206 L296 150 Z" fill="currentColor" stroke-width="18" />
+          </g>
+          <circle cx="336" cy="372" r="35" fill="currentColor" />
+        </svg>
         <div class="vdot-main">
           <p class="eyebrow">VDOT</p>
-          <div class="vdot-value">${vdot.toFixed(1)}</div>
+          <div class="vdot-value">${vdot.toFixed(1).replace('.', '<span class="pt">.</span>')}</div>
         </div>
         <p class="vdot-note">${inputRace ? inputRace.label : `${record.meters / 1000}km`} を ${formatSeconds(record.minutes * 60)} で走る走力</p>
         <div class="vdot-scale" aria-hidden="true">
@@ -310,27 +317,27 @@ function renderResults(record) {
         </div>
         <ul class="pace-list">
           <li class="pace-row" data-zone="e">
-            <span class="zone">E<small>イージー</small></span>
+            <span class="zone"><b>E</b><small>イージー</small></span>
             <span class="pace-value">${formatSeconds(paces.easy[0])}〜${formatSeconds(paces.easy[1])}<small>/km</small></span>
             <span class="pace-desc">ジョグ・ロング走</span>
           </li>
           <li class="pace-row" data-zone="m">
-            <span class="zone">M<small>マラソン</small></span>
+            <span class="zone"><b>M</b><small>マラソン</small></span>
             <span class="pace-value">${formatSeconds(paces.marathon)}<small>/km</small></span>
             <span class="pace-desc">マラソンのレースペース</span>
           </li>
           <li class="pace-row" data-zone="t">
-            <span class="zone">T<small>閾値</small></span>
+            <span class="zone"><b>T</b><small>閾値</small></span>
             <span class="pace-value">${formatSeconds(paces.threshold)}<small>/km</small></span>
             <span class="pace-desc">テンポ走・クルーズインターバル</span>
           </li>
           <li class="pace-row" data-zone="i">
-            <span class="zone">I<small>インターバル</small></span>
+            <span class="zone"><b>I</b><small>インターバル</small></span>
             <span class="pace-value">${formatSeconds(paces.interval)}<small>/km</small></span>
             <span class="pace-desc">400m ${per400(paces.interval)}・3〜5分の反復</span>
           </li>
           <li class="pace-row" data-zone="r">
-            <span class="zone">R<small>レペティション</small></span>
+            <span class="zone"><b>R</b><small>レペティション</small></span>
             <span class="pace-value">${formatSeconds(paces.repetition)}<small>/km</small></span>
             <span class="pace-desc">400m ${per400(paces.repetition)}・短い快走</span>
           </li>

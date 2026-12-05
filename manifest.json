@@ -1,8 +1,11 @@
 {
+    "id": "/",
     "name": "VDOT マラソンタイム予測",
     "short_name": "VDOT計算",
     "description": "ダニエルズ式（VDOT）でレース予測とトレーニングペースを計算",
+    "lang": "ja",
     "start_url": "/",
+    "scope": "/",
     "display": "standalone",
     "background_color": "#edf0ee",
     "theme_color": "#2e6b66",
