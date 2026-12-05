@@ -235,6 +235,15 @@ function renderEquivalent(record) {
         : `タイム ${formatSeconds(record.minutes * 60)}`;
 }
 
+// VDOT の目盛り（30〜80）
+const SCALE_TICKS = [30, 40, 50, 60, 70, 80];
+
+function scalePosition(vdot) {
+    const min = SCALE_TICKS[0];
+    const max = SCALE_TICKS[SCALE_TICKS.length - 1];
+    return Math.min(Math.max((vdot - min) / (max - min), 0), 1) * 100;
+}
+
 function renderResults(record) {
     const section = $('results');
     if (!record) {
@@ -267,16 +276,23 @@ function renderResults(record) {
     section.hidden = false;
     section.innerHTML = `
       <div class="vdot-card">
-        <div>
-          <div class="vdot-label">VDOT</div>
+        <div class="vdot-main">
+          <p class="eyebrow">VDOT</p>
           <div class="vdot-value">${vdot.toFixed(1)}</div>
         </div>
         <p class="vdot-note">${inputRace ? inputRace.label : `${record.meters / 1000}km`} を ${formatSeconds(record.minutes * 60)} で走る走力</p>
+        <div class="vdot-scale" aria-hidden="true">
+          <div class="vdot-track" style="--pos: ${scalePosition(vdot)}%"></div>
+          <div class="vdot-ticks">${SCALE_TICKS.map(n => `<span style="--at: ${scalePosition(n)}%">${n}</span>`).join('')}</div>
+        </div>
       </div>
       ${outOfRange ? '<p class="notice">3分半未満・5時間超の記録は式の精度が下がります。目安として見てください。</p>' : ''}
 
       <section class="panel" aria-labelledby="race-heading">
-        <h2 id="race-heading" class="panel-title">レース予測</h2>
+        <div class="panel-head">
+          <h2 id="race-heading" class="panel-title">レース予測</h2>
+          <span class="eyebrow">Race</span>
+        </div>
         <ul class="race-list">
           ${races.map(r => `
             <li class="race-row${r.key === 'full' ? ' is-main' : ''}${r.isInput ? ' is-input' : ''}">
@@ -288,7 +304,10 @@ function renderResults(record) {
       </section>
 
       <section class="panel" aria-labelledby="pace-heading">
-        <h2 id="pace-heading" class="panel-title">トレーニングペース</h2>
+        <div class="panel-head">
+          <h2 id="pace-heading" class="panel-title">トレーニングペース</h2>
+          <span class="eyebrow">Training</span>
+        </div>
         <ul class="pace-list">
           <li class="pace-row" data-zone="e">
             <span class="zone">E<small>イージー</small></span>

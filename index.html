@@ -18,7 +18,8 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#e3f4fe">
+    <meta name="theme-color" content="#edf0ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111618" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="VDOT計算">
@@ -39,20 +40,14 @@
     <main class="container">
         <header class="header">
             <svg class="logo" viewBox="100 60 330 350" aria-hidden="true">
-                <defs>
-                    <linearGradient id="logo-fg" x1="0" y1="1" x2="1" y2="0">
-                        <stop offset="0" stop-color="#0284c7" />
-                        <stop offset="1" stop-color="#14b8a6" />
-                    </linearGradient>
-                </defs>
-                <g fill="none" stroke="url(#logo-fg)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke="currentColor" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M128 168 L236 380 L356 162" />
-                    <path d="M402 80 L397 206 L296 150 Z" fill="url(#logo-fg)" stroke-width="18" />
+                    <path d="M402 80 L397 206 L296 150 Z" fill="currentColor" stroke-width="18" />
                 </g>
             </svg>
             <div>
+                <p class="eyebrow">VDOT Calculator</p>
                 <h1 class="title">マラソンタイム予測</h1>
-                <p class="subtitle">ダニエルズ式 VDOT でレース予測とトレーニングペース</p>
             </div>
         </header>
 
@@ -114,7 +109,10 @@
         <section id="results" class="results" aria-live="polite" hidden></section>
 
         <section class="tips" aria-labelledby="tips-heading">
-            <h2 id="tips-heading" class="tips-title">使い方と解説</h2>
+            <div class="tips-head">
+                <p class="eyebrow">Guide</p>
+                <h2 id="tips-heading" class="tips-title">使い方と解説</h2>
+            </div>
 
             <details class="tip" open>
                 <summary>使い方</summary>
