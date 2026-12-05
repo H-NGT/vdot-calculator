@@ -4,8 +4,8 @@
     "description": "ダニエルズ式（VDOT）でレース予測とトレーニングペースを計算",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#0b1326",
-    "theme_color": "#0f1830",
+    "background_color": "#f6fafd",
+    "theme_color": "#e3f4fe",
     "orientation": "portrait-primary",
     "icons": [
         {

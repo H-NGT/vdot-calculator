@@ -18,9 +18,9 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#0f1830">
+    <meta name="theme-color" content="#e3f4fe">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="VDOT計算">
 
     <!-- Icons -->
@@ -41,8 +41,8 @@
             <svg class="logo" viewBox="100 60 330 350" aria-hidden="true">
                 <defs>
                     <linearGradient id="logo-fg" x1="0" y1="1" x2="1" y2="0">
-                        <stop offset="0" stop-color="#ff5f2e" />
-                        <stop offset="1" stop-color="#ffb347" />
+                        <stop offset="0" stop-color="#0284c7" />
+                        <stop offset="1" stop-color="#14b8a6" />
                     </linearGradient>
                 </defs>
                 <g fill="none" stroke="url(#logo-fg)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
@@ -112,6 +112,44 @@
         </form>
 
         <section id="results" class="results" aria-live="polite" hidden></section>
+
+        <section class="tips" aria-labelledby="tips-heading">
+            <h2 id="tips-heading" class="tips-title">使い方と解説</h2>
+
+            <details class="tip" open>
+                <summary>使い方</summary>
+                <ol>
+                    <li>距離を選びます。5K〜フル以外は「その他」で km を入れます。</li>
+                    <li>記録をタイムかペースで入れます。数字を打つと次の欄へ自動で進みます。</li>
+                    <li>VDOT、各距離の予測タイム、練習ペースがすぐに出ます。入力は次に開いたときも残ります。</li>
+                </ol>
+                <p>使う記録は、最近のレースや全力で走ったタイムトライアルがおすすめです。練習中のタイムだと低めに出ます。</p>
+            </details>
+
+            <details class="tip">
+                <summary>VDOT とは</summary>
+                <p>ジャック・ダニエルズ氏とジミー・ギルバート氏の式で、レースの記録から走力を一つの数字に表したものです。数字が大きいほど速く、10K 50分で 40.0、フル 3時間で 53.5 です。</p>
+                <p>実験室で測る最大酸素摂取量（VO2max）そのものではなく、記録から逆算した値です。走り方の効率も含むので、同じ VO2max の人どうしでも差が出ます。</p>
+            </details>
+
+            <details class="tip">
+                <summary>予測タイムの見方</summary>
+                <p>同じ走力で別の距離を走ったときの目安です。その距離に向けた練習ができている前提なので、5K や 10K の記録だけから出したフルの予測は、走り込みが足りないと届かないことがあります。</p>
+                <p>暑さ、坂、風、体調でも実際のタイムは変わります。</p>
+            </details>
+
+            <details class="tip">
+                <summary>練習ペースの使い分け</summary>
+                <ul class="tip-zones">
+                    <li><b class="z-e">E イージー</b>会話できる楽さ。ジョグやロング走など、練習の大部分をこのペースで。</li>
+                    <li><b class="z-m">M マラソン</b>目標レースのペース感覚をつかむ走りに。</li>
+                    <li><b class="z-t">T 閾値</b>「きついけど続けられる」強さ。20分前後のテンポ走や、数分ずつ区切るクルーズインターバルに。</li>
+                    <li><b class="z-i">I インターバル</b>心肺を最大近くまで使う強さ。3〜5分の疾走を、同じくらいのジョグでつないで繰り返します。</li>
+                    <li><b class="z-r">R レペティション</b>スピードと動きの効率を上げる短い快走。200〜400m を、しっかり休んで繰り返します。</li>
+                </ul>
+                <p>ペースは速すぎないことが大事です。練習ペースを上げるのは、レースで記録が伸びてからにしましょう。</p>
+            </details>
+        </section>
 
         <footer class="footer">
             <p>Jack Daniels' Running Formula（Daniels-Gilbert の式）に基づく目安です。</p>
