@@ -51,7 +51,7 @@ vdot-calculator/
 | マークアップ | HTML5 |
 | スタイリング | CSS3（カスタムプロパティ）|
 | ロジック | Vanilla JavaScript (ES6+) |
-| フォント | Google Fonts (Inter) |
+| フォント | Google Fonts (IBM Plex Sans JP) |
 | PWA | manifest.json, Service Worker |
 
 ---

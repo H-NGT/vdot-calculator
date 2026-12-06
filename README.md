@@ -7,10 +7,12 @@
 
 ## ✨ 機能
 
-- 📊 **VDOT 値算出** - ペースと距離から走力指標を計算
-- 🎯 **レース予測** - フルマラソン / ハーフ / 10K / 5K の予測タイム
-- 🎛️ **簡単入力** - ドロップダウンでペース選択（分: 1-10, 秒: 0-59）
-- 📏 **プリセット距離** - 5K / 10K / ハーフのワンクリック入力
+- 📊 **VDOT 値算出** - レースのタイム、またはペースと距離から走力指標を計算
+- 🎯 **レース予測** - 5K / 10K / ハーフ / フルの予測タイムと 1km ペース
+- 🏃 **トレーニングペース** - E / M / T / I / R（I・R は 400m のタイムも表示）
+- ⌨️ **打つだけで次の欄へ** - 数字キーボードで入力し、桁がそろうと次の欄へ自動で進む。距離を変えると同じ走力の予測タイムに自動で置き換え
+- 💾 **前回の入力を保存** - ブラウザ内（localStorage）に保存
+- 💡 **使い方と解説** - VDOT の意味、予測タイムの見方、練習ペースの使い分けを画面内で確認
 
 ## 🚀 使い方
 
@@ -42,6 +44,8 @@ VO2 = -4.60 + 0.182258 × (d/t) + 0.000104 × (d/t)²
 VDOT = VO2 / %VO2max
 ```
 
+レース予測は上の式を二分法で逆算し、トレーニングペースは VDOT に対する強度（E 60〜67.5%、T 88%、I 97.5%）、M はフルの予測ペース、R は 1マイルの予測ペースから求めています。
+
 詳細は [アルゴリズム仕様書](docs/04_algorithm_spec.md) を参照してください。
 
 ## 📁 プロジェクト構成
@@ -50,7 +54,12 @@ VDOT = VO2 / %VO2max
 vdot-calculator/
 ├── index.html          # メイン HTML
 ├── style.css           # スタイルシート
-├── script.js           # VDOT 計算ロジック
+├── script.js           # VDOT 計算ロジックと画面の更新
+├── sw.js               # Service Worker（オフライン対応）
+├── manifest.json       # PWA マニフェスト
+├── favicon.svg / favicon.ico
+├── og-image.png        # SNS 共有用画像
+├── icons/              # アプリアイコン（192 / 512 / maskable / apple-touch-icon）
 ├── docs/               # ドキュメント
 │   ├── 01_requirements.md      # 要件定義書
 │   ├── 02_functional_spec.md   # 機能仕様書
@@ -69,7 +78,7 @@ vdot-calculator/
 | HTML5 | マークアップ |
 | CSS3 (Custom Properties) | スタイリング |
 | Vanilla JavaScript (ES6+) | ロジック |
-| Google Fonts (Inter) | タイポグラフィ |
+| Google Fonts (IBM Plex Sans JP) | タイポグラフィ |
 
 ※フレームワーク不使用、完全クライアントサイドで動作
 

@@ -8,7 +8,7 @@
  * - Updates cache with fresh content
  */
 
-const CACHE_VERSION = 2;
+const CACHE_VERSION = 11;
 const CACHE_NAME = `vdot-calculator-v${CACHE_VERSION}`;
 const ASSETS_TO_CACHE = [
     '/',
@@ -16,8 +16,11 @@ const ASSETS_TO_CACHE = [
     '/style.css',
     '/script.js',
     '/manifest.json',
+    '/favicon.svg',
     '/icons/icon-192.png',
-    '/icons/icon-512.png'
+    '/icons/icon-512.png',
+    '/icons/icon-maskable-512.png',
+    '/icons/apple-touch-icon.png'
 ];
 
 // Install event - cache assets and immediately activate
