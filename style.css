@@ -8,90 +8,38 @@
 }
 
 /*
- * 霧がかった緑灰の地に深い青緑、差し色にロゴの「点」と同じ杏色。
- * 純白・純黒・高彩度を避けて、夜に見てもまぶしくないようにしている。
- * ダークはスマホの設定（prefers-color-scheme）に合わせて自動で切り替わる。
+ * ランニングウォッチの文字盤のような、昼も夜も暗い画面。
+ * 差し色はライム1色に絞り、選択中・VDOT・フルの予測・見出しの印に使う。
+ * 純黒は避け、本文の文字は背景に対して 4.5:1 以上のコントラストを保つ。
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --bg: #edf0ee;
-  --surface: #f7f8f6;
-  --surface-2: #e6eae7;
-  --line: rgba(30, 46, 48, 0.1);
-  --text: #1e2b2e;
-  --text-muted: #5b686a;
-  --text-faint: #636f71;
-  --accent: #2e6b66;
-  --accent-soft: rgba(46, 107, 102, 0.1);
-  --accent-ink: #f7f8f6;
-  --track: rgba(30, 46, 48, 0.1);
-  --shadow: 0 1px 2px rgba(30, 46, 48, 0.04);
-  --warn-bg: #f3ecdd;
-  --warn-line: #e2d3b0;
-  --warn-ink: #7a5a1e;
+  --bg: #0e0f11;
+  --surface: #16181b;
+  --surface-2: #1f2226;
+  --line: rgba(232, 234, 230, 0.08);
+  --text: #e8eae6;
+  --text-muted: #9a9f98;
+  --text-faint: #858a83;
+  --accent: #c6f24e;
+  --accent-ink: #0e0f11;
+  --track: rgba(232, 234, 230, 0.1);
+  --warn-bg: rgba(230, 195, 92, 0.08);
+  --warn-line: rgba(230, 195, 92, 0.28);
+  --warn-ink: #e6c35c;
 
-  --spark: #d98a5c;
-  --spark-ink: #a65a2e;
-  --glow-a: rgba(46, 107, 102, 0.16);
-  --glow-b: rgba(217, 138, 92, 0.13);
-  --hero-from: #2f716a;
-  --hero-to: #1b4542;
-  --hero-ink: #eef3ef;
-  --hero-muted: rgba(238, 243, 239, 0.72);
-  --hero-line: rgba(238, 243, 239, 0.16);
-  --hero-dot: #f0a477;
-  --hero-shadow: 0 14px 32px -16px rgba(27, 69, 66, 0.55);
+  --zone-e: #7fd3a8;
+  --zone-m: #6fb8e0;
+  --zone-t: #e6c35c;
+  --zone-i: #f08c5a;
+  --zone-r: #ef6f86;
 
-  --zone-e: #5f9a82;
-  --zone-m: #4f87a0;
-  --zone-t: #b8954a;
-  --zone-i: #be7650;
-  --zone-r: #ae5a63;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  /* 書体は IBM Plex Sans JP ひとつに統一（和文・英字・数字すべて）。数字は等幅にする */
   --font: 'IBM Plex Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111618;
-    --surface: #192023;
-    --surface-2: #222b2e;
-    --line: rgba(220, 232, 228, 0.08);
-    --text: #dde5e2;
-    --text-muted: #9aa6a5;
-    --text-faint: #808c8b;
-    --accent: #84bfb4;
-    --accent-soft: rgba(132, 191, 180, 0.12);
-    --accent-ink: #10201e;
-    --track: rgba(220, 232, 228, 0.1);
-    --shadow: none;
-    --warn-bg: rgba(211, 180, 110, 0.1);
-    --warn-line: rgba(211, 180, 110, 0.3);
-    --warn-ink: #d9c08a;
-
-    --spark: #e39b72;
-    --spark-ink: #e8a881;
-    --glow-a: rgba(132, 191, 180, 0.08);
-    --glow-b: rgba(227, 155, 114, 0.06);
-    --hero-from: #1e4844;
-    --hero-to: #142c2b;
-    --hero-ink: #e3ebe8;
-    --hero-muted: rgba(227, 235, 232, 0.66);
-    --hero-line: rgba(227, 235, 232, 0.12);
-    --hero-dot: #e89a6e;
-    --hero-shadow: none;
-
-    --zone-e: #7db79e;
-    --zone-m: #74a9c2;
-    --zone-t: #d3b46e;
-    --zone-i: #d89474;
-    --zone-r: #cb7f87;
-  }
 }
 
 html {
@@ -100,11 +48,7 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(120% 440px at 0% 0%, var(--glow-a), transparent 70%),
-    radial-gradient(90% 380px at 100% 0%, var(--glow-b), transparent 70%),
-    var(--bg);
-  background-repeat: no-repeat;
+  background: var(--bg);
   font-family: var(--font);
   text-wrap: pretty;
   line-break: strict;
@@ -144,17 +88,17 @@ input {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .logo .dot {
-  fill: var(--spark);
+  fill: var(--accent);
 }
 
 .eyebrow {
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
@@ -162,7 +106,7 @@ input {
 .title {
   font-size: 1.0625rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
   line-height: 1.25;
 }
 
@@ -171,7 +115,6 @@ input {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
   padding: 0.875rem;
 }
 
@@ -198,8 +141,8 @@ input {
 .chip {
   min-height: 38px;
   padding: 0 0.25rem;
-  background: var(--surface-2);
-  border: 1px solid transparent;
+  background: transparent;
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-size: 0.875rem;
@@ -209,13 +152,14 @@ input {
 }
 
 .chip:hover {
-  border-color: var(--line);
+  border-color: var(--text-faint);
   color: var(--text);
 }
 
 .chip.active {
   font-weight: 500;
   background: var(--accent);
+  border-color: var(--accent);
   color: var(--accent-ink);
 }
 
@@ -223,8 +167,8 @@ input {
 .segmented {
   display: inline-flex;
   padding: 3px;
-  background: var(--surface-2);
-  border-radius: 999px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
 }
 
 .seg {
@@ -232,7 +176,7 @@ input {
   padding: 0 0.75rem;
   background: transparent;
   border: none;
-  border-radius: 999px;
+  border-radius: 4px;
   color: var(--text-muted);
   font-size: 0.8125rem;
   font-weight: 400;
@@ -241,9 +185,8 @@ input {
 
 .seg.active {
   font-weight: 500;
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--accent);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 /* Inputs */
@@ -257,15 +200,14 @@ input {
   min-width: 0;
   display: flex;
   align-items: baseline;
-  background: var(--surface-2);
-  border: 1px solid transparent;
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s;
 }
 
 .input-box:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .input {
@@ -315,32 +257,14 @@ input {
   grid-template-areas: "value scale";
   align-items: center;
   column-gap: 1.25rem;
-  position: relative;
-  overflow: hidden;
   padding: 0.75rem 1rem 0.5rem;
-  background: linear-gradient(140deg, var(--hero-from), var(--hero-to));
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--hero-shadow);
-  color: var(--hero-ink);
-}
-
-.vdot-card > * {
-  position: relative;
 }
 
 .vdot-card .eyebrow {
-  color: var(--hero-muted);
-}
-
-.vdot-mark {
-  position: absolute;
-  top: -16px;
-  right: -14px;
-  width: 92px;
-  height: 92px;
-  color: var(--hero-ink);
-  opacity: 0.07;
-  pointer-events: none;
+  color: var(--accent);
 }
 
 .vdot-main {
@@ -351,25 +275,26 @@ input {
 }
 
 .vdot-value {
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1;
+  color: var(--accent);
 }
 
 .vdot-value .pt {
-  color: var(--hero-dot);
+  color: var(--text);
 }
 
 .vdot-scale {
   grid-area: scale;
 }
 
+/* 時計の目盛りのような刻みで、VDOT の位置までをライムで埋める */
 .vdot-track {
   position: relative;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--hero-line);
+  height: 10px;
+  background: repeating-linear-gradient(90deg, var(--track) 0 2px, transparent 2px 6px);
 }
 
 .vdot-track::before {
@@ -377,8 +302,7 @@ input {
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--pos);
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(238, 243, 239, 0.28), var(--hero-dot));
+  background: repeating-linear-gradient(90deg, var(--accent) 0 2px, transparent 2px 6px);
 }
 
 .vdot-track::after {
@@ -386,11 +310,9 @@ input {
   position: absolute;
   top: 50%;
   left: var(--pos);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--hero-dot);
-  box-shadow: 0 0 0 3px var(--hero-ink);
+  width: 3px;
+  height: 18px;
+  background: var(--text);
   transform: translate(-50%, -50%);
 }
 
@@ -399,7 +321,7 @@ input {
   height: 0.875rem;
   margin-top: 0.3125rem;
   font-size: 0.625rem;
-  color: var(--hero-muted);
+  color: var(--text-faint);
 }
 
 .vdot-ticks span {
@@ -420,7 +342,6 @@ input {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
   padding: 0.875rem 1rem 0.375rem;
 }
 
@@ -443,10 +364,9 @@ input {
 .panel-title::before,
 .tips-title::before {
   content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--spark);
+  width: 3px;
+  height: 12px;
+  background: var(--accent);
 }
 
 .race-list,
@@ -479,12 +399,12 @@ input {
   margin-left: 0.1875rem;
   font-size: 0.5625rem;
   font-weight: 500;
-  color: var(--spark-ink);
+  color: var(--accent);
 }
 
 .race-time {
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: -0.02em;
   text-align: right;
 }
@@ -506,19 +426,7 @@ input {
   margin-left: 1px;
 }
 
-.race-row.is-main .race-name {
-  color: var(--text);
-}
-
-.race-row.is-main {
-  margin: 0 -0.5rem;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  background: var(--accent-soft);
-  border-top-color: transparent;
-  border-radius: var(--radius-sm);
-}
-
+.race-row.is-main .race-name,
 .race-row.is-main .race-time {
   color: var(--accent);
 }
@@ -547,11 +455,11 @@ input {
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border-radius: 9px;
+  border-radius: 4px;
   font-size: 0.9375rem;
   font-weight: 500;
   background: var(--zone-color);
-  color: var(--surface);
+  color: var(--bg);
 }
 
 .zone small {
@@ -633,7 +541,7 @@ input {
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.04em;
-  color: var(--spark-ink);
+  color: var(--accent);
 }
 
 .tip summary::after {
@@ -692,7 +600,7 @@ input {
   width: 8px;
   height: 8px;
   margin-right: 0.5rem;
-  border-radius: 50%;
+  border-radius: 2px;
   vertical-align: 1px;
   background: var(--zone-color);
 }

@@ -296,13 +296,6 @@ function renderResults(record) {
     section.hidden = false;
     section.innerHTML = `
       <div class="vdot-card">
-        <svg class="vdot-mark" viewBox="100 60 330 350" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M128 168 L236 380 L356 162" />
-            <path d="M402 80 L397 206 L296 150 Z" fill="currentColor" stroke-width="18" />
-          </g>
-          <circle cx="336" cy="372" r="35" fill="currentColor" />
-        </svg>
         <div class="vdot-main">
           <span class="eyebrow">VDOT</span>
           <span class="vdot-value">${vdot.toFixed(1).replace('.', '<span class="pt">.</span>')}</span>
