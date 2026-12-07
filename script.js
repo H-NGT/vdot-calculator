@@ -315,7 +315,7 @@ function renderResults(record) {
         <ul class="race-list">
           ${races.map(r => `
             <li class="race-row${r.key === 'full' ? ' is-main' : ''}${r.isInput ? ' is-input' : ''}">
-              <span class="race-name">${r.label}${r.isInput ? '<small>入力</small>' : ''}</span>
+              <span class="race-name">${r.label}</span>
               <span class="race-time">${r.time}</span>
               <span class="race-pace">${r.pace}<small>/km</small></span>
               <span class="race-speed">${r.speed}<small>km/h</small></span>
