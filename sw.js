@@ -8,7 +8,7 @@
  * - Updates cache with fresh content
  */
 
-const CACHE_VERSION = 11;
+const CACHE_VERSION = 13;
 const CACHE_NAME = `vdot-calculator-v${CACHE_VERSION}`;
 const ASSETS_TO_CACHE = [
     '/',

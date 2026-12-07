@@ -73,7 +73,8 @@ input {
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+  /* iOS Safari はステータスバーの下を少しぼかすので、見出しをその分下げる */
+  padding: max(0.75rem, calc(env(safe-area-inset-top) * 1.5)) 1rem max(2rem, env(safe-area-inset-bottom));
 }
 
 /* Header */
