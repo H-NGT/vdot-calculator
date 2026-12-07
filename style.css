@@ -396,11 +396,34 @@ input {
   color: var(--text-muted);
 }
 
-.race-name small {
-  margin-left: 0.1875rem;
-  font-size: 0.5625rem;
+/* 入れた記録そのものの行は帯で囲み、予測の行と見分けられるようにする */
+.race-row.is-input {
+  margin: 0 -0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  background: var(--surface-2);
+  border-top-color: transparent;
+  border-radius: var(--radius-sm);
+}
+
+.race-row.is-input + .race-row {
+  border-top-color: transparent;
+}
+
+.race-row.is-input .race-name,
+.race-row.is-input .race-time {
+  color: var(--text);
+}
+
+/* 帯の上端に見出しを置く。行のグリッドに入るので列全体にまたがらせる */
+.race-row.is-input::before {
+  content: '入力した記録';
+  grid-column: 1 / -1;
+  margin-bottom: -0.25rem;
+  font-size: 0.6875rem;
   font-weight: 500;
-  color: var(--accent);
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
 }
 
 .race-time {
@@ -437,6 +460,7 @@ input {
   grid-template-columns: auto 1fr;
   grid-template-areas:
     "zone value"
+    "zone speed"
     "zone desc";
   column-gap: 0.75rem;
   padding: 0.8125rem 0;
@@ -479,6 +503,18 @@ input {
   text-align: right;
 }
 
+.pace-speed {
+  grid-area: speed;
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.pace-speed small {
+  font-size: 0.75em;
+  color: var(--text-faint);
+  margin-left: 1px;
+}
+
 .pace-desc {
   grid-area: desc;
   font-size: 0.75rem;
@@ -512,6 +548,13 @@ input {
 
 .tips-head {
   margin: 0 0.25rem 0.25rem;
+}
+
+/* 解説は文節（<wbr>）でだけ折り返し、語の途中で改行しない */
+.tips,
+.footer {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .tip {
@@ -552,6 +595,7 @@ input {
   height: 7px;
   border-right: 1.5px solid var(--text-faint);
   border-bottom: 1.5px solid var(--text-faint);
+  flex-shrink: 0;
   transform: rotate(45deg) translateY(-2px);
   transition: transform 0.2s;
 }
