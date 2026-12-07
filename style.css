@@ -85,6 +85,37 @@ input {
   margin: 0.25rem 0.25rem 0.75rem;
 }
 
+/* 入力を初期値に戻す。見出しの右端に置き、縦の場所を取らない */
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.reset svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reset:hover {
+  border-color: var(--text-faint);
+  color: var(--text);
+}
+
 .logo {
   width: 30px;
   height: 30px;
@@ -241,6 +272,16 @@ input {
   color: var(--text-muted);
   text-align: right;
   white-space: nowrap;
+}
+
+.equivalent.is-warn {
+  color: var(--warn-ink);
+}
+
+/* 打っている途中で計算できない間は、前の結果を薄くして残す */
+.results.is-stale {
+  opacity: 0.35;
+  transition: opacity 0.2s;
 }
 
 /* Results */
