@@ -192,6 +192,14 @@ function formatSpeed(secondsPerKmValue) {
 }
 
 /**
+ * ペースの幅を、トレッドミルで合わせやすいよう遅い方から速い方の時速にする
+ */
+function speedRange([a, b]) {
+    const [slow, fast] = [formatSpeed(Math.max(a, b)), formatSpeed(Math.min(a, b))];
+    return slow === fast ? slow : `${slow}〜${fast}`;
+}
+
+/**
  * その欄が入れ終わったか。分・秒は 6 以上の1桁目なら2桁目は来ないので終わりとみなす
  */
 function isFieldComplete(key, value) {
@@ -332,26 +340,31 @@ function renderResults(record) {
           <li class="pace-row" data-zone="e">
             <span class="zone"><b>E</b><small>イージー</small></span>
             <span class="pace-value">${formatSeconds(paces.easy[0])}〜${formatSeconds(paces.easy[1])}<small>/km</small></span>
+            <span class="pace-speed">${speedRange(paces.easy)}<small>km/h</small></span>
             <span class="pace-desc">ジョグ・ロング走</span>
           </li>
           <li class="pace-row" data-zone="m">
             <span class="zone"><b>M</b><small>マラソン</small></span>
             <span class="pace-value">${formatSeconds(paces.marathon)}<small>/km</small></span>
+            <span class="pace-speed">${formatSpeed(paces.marathon)}<small>km/h</small></span>
             <span class="pace-desc">マラソンのレースペース</span>
           </li>
           <li class="pace-row" data-zone="t">
             <span class="zone"><b>T</b><small>閾値</small></span>
             <span class="pace-value">${formatSeconds(paces.threshold)}<small>/km</small></span>
+            <span class="pace-speed">${formatSpeed(paces.threshold)}<small>km/h</small></span>
             <span class="pace-desc">テンポ走・クルーズインターバル</span>
           </li>
           <li class="pace-row" data-zone="i">
             <span class="zone"><b>I</b><small>インターバル</small></span>
             <span class="pace-value">${formatSeconds(paces.interval)}<small>/km</small></span>
+            <span class="pace-speed">${formatSpeed(paces.interval)}<small>km/h</small></span>
             <span class="pace-desc">400m ${per400(paces.interval)}・3〜5分の反復</span>
           </li>
           <li class="pace-row" data-zone="r">
             <span class="zone"><b>R</b><small>レペティション</small></span>
             <span class="pace-value">${formatSeconds(paces.repetition)}<small>/km</small></span>
+            <span class="pace-speed">${formatSpeed(paces.repetition)}<small>km/h</small></span>
             <span class="pace-desc">400m ${per400(paces.repetition)}・短い快走</span>
           </li>
         </ul>
