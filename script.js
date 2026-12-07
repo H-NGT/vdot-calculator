@@ -115,7 +115,7 @@ const FIELD_ORDER = {
 const FIELD_KEYS = ['h', 'm', 's', 'pm', 'ps', 'kmh'];
 
 // 初期値は 10K 50:00
-const state = {
+const DEFAULT_STATE = {
     mode: 'time',
     distance: '10',
     customKm: '',
@@ -123,6 +123,11 @@ const state = {
     pm: '5', ps: '00',
     kmh: '12.0'
 };
+
+const state = { ...DEFAULT_STATE };
+
+// 最後に計算できた VDOT。距離を変えたときや打ちかけの間はこれを基準にする
+let lastVdot = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -222,15 +227,22 @@ function focusNextField(key) {
 }
 
 /**
- * 距離を変えたときは同じ VDOT のまま新しい距離の予測タイム（ペース）に置き換える。
- * 記録を打ち直さずに済むようにするため
+ * 計算できる記録なら VDOT を、できなければ null を返す
  */
-function changeDistance(distance) {
-    const before = currentRecord();
-    state.distance = distance;
+function vdotOf(record) {
+    if (!record) return null;
+    const vdot = calculateVDOT(record.meters, record.minutes);
+    return Number.isFinite(vdot) && vdot >= 15 && vdot <= 90 ? vdot : null;
+}
+
+/**
+ * 今の距離の予測タイム（ペース）を、最後に計算できた VDOT から入れる。
+ * 距離を変えたり「その他」の km を打ったりしても、記録を打ち直さずに済むようにするため
+ */
+function fitToDistance() {
     const km = currentDistanceKm();
-    if (!before || !(km > 0)) return;
-    const seconds = predictRaceTime(calculateVDOT(before.meters, before.minutes), km * 1000) * 60;
+    if (!lastVdot || !(km > 0)) return;
+    const seconds = predictRaceTime(lastVdot, km * 1000) * 60;
     setTimeFields(seconds);
     setPaceFields(seconds / km);
 }
@@ -247,10 +259,15 @@ function changeMode(mode) {
     setPaceFields(record.minutes * 60 / km);
 }
 
-function renderEquivalent(record) {
+function renderEquivalent(record, vdot) {
     const el = $('equivalent');
+    el.classList.toggle('is-warn', Boolean(record) && !vdot);
     if (!record) {
-        el.textContent = '';
+        el.textContent = state.distance === 'custom' && !(currentDistanceKm() > 0) ? '距離を入れてください' : '';
+        return;
+    }
+    if (!vdot) {
+        el.textContent = '計算できない記録です';
         return;
     }
     const km = record.meters / 1000;
@@ -272,19 +289,11 @@ function scalePosition(vdot) {
     return Math.min(Math.max((vdot - min) / (max - min), 0), 1) * 100;
 }
 
-function renderResults(record) {
+function renderResults(record, vdot) {
     const section = $('results');
-    if (!record) {
-        section.hidden = true;
-        return;
-    }
-
-    const vdot = calculateVDOT(record.meters, record.minutes);
-    if (!Number.isFinite(vdot) || vdot < 15 || vdot > 90) {
-        section.hidden = false;
-        section.innerHTML = '<p class="notice">入力した記録では計算できません。距離とタイムを確かめてください。</p>';
-        return;
-    }
+    // 打ちかけで計算できない間は、前の結果を薄くして残す
+    section.classList.toggle('is-stale', !vdot);
+    if (!vdot) return;
 
     const races = RACES.map(race => {
         const seconds = predictRaceTime(vdot, race.meters) * 60;
@@ -374,8 +383,10 @@ function renderResults(record) {
 
 function update() {
     const record = currentRecord();
-    renderEquivalent(record);
-    renderResults(record);
+    const vdot = vdotOf(record);
+    if (vdot) lastVdot = vdot;
+    renderEquivalent(record, vdot);
+    renderResults(record, vdot);
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) { /* 保存できない環境では何もしない */ }
@@ -398,8 +409,12 @@ function applyStateToForm() {
     });
     $('custom-distance').hidden = state.distance !== 'custom';
 
-    FIELD_KEYS.forEach(key => { $(`in-${key}`).value = state[key]; });
+    syncRecordFields();
     $('in-km').value = state.customKm;
+}
+
+function syncRecordFields() {
+    FIELD_KEYS.forEach(key => { $(`in-${key}`).value = state[key]; });
 }
 
 function loadState() {
@@ -436,7 +451,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-distance]').forEach(btn => {
         btn.addEventListener('click', () => {
-            changeDistance(btn.dataset.distance);
+            state.distance = btn.dataset.distance;
+            fitToDistance();
             applyStateToForm();
             if (state.distance === 'custom') $('in-km').focus();
             update();
@@ -467,6 +483,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     $('in-km').addEventListener('input', (e) => {
         state.customKm = e.target.value;
+        fitToDistance();
+        syncRecordFields();
+        update();
+    });
+
+    $('reset').addEventListener('click', () => {
+        Object.assign(state, DEFAULT_STATE);
+        applyStateToForm();
         update();
     });
 
