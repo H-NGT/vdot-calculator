@@ -80,7 +80,7 @@ input {
 /* ホーム画面から開くと、iOS はステータスバーの下をぼかす。見出しをその分下げる */
 @media (display-mode: standalone) {
   .container {
-    padding-top: calc(env(safe-area-inset-top) + 2rem);
+    padding-top: calc(env(safe-area-inset-top) + 1.375rem);
   }
 }
 
