@@ -77,10 +77,10 @@ input {
   padding: max(0.75rem, calc(env(safe-area-inset-top) * 1.5)) 1rem max(2rem, env(safe-area-inset-bottom));
 }
 
-/* ホーム画面から開くと、iOS はステータスバーの下 50pt ほどをぼかす。見出しをその外まで下げる */
+/* ホーム画面から開くと、iOS はステータスバーの下をぼかす。見出しをその分下げる */
 @media (display-mode: standalone) {
   .container {
-    padding-top: calc(env(safe-area-inset-top) + 3.25rem);
+    padding-top: calc(env(safe-area-inset-top) + 2rem);
   }
 }
 
